@@ -1,0 +1,292 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — dark-first, one accent used sparingly
+   ============================================================ */
+:root {
+  --bg: #0a0b0f;
+  --surface: #121420;
+  --surface-raised: #1a1d2b;
+  --border: rgba(255, 255, 255, 0.08);
+
+  --text: #e8eaf0;
+  --text-muted: #9aa3b5;
+  --text-faint: #697086;
+
+  --accent: #6ea8fe;
+  --accent-strong: #3b82f6;
+  --accent-soft: rgba(110, 168, 254, 0.18);
+
+  --accent-grad: linear-gradient(120deg, #6ea8fe 0%, #a78bfa 100%);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: rgba(10, 12, 20, 0.1);
+
+  --text: #141720;
+  --text-muted: #525a6b;
+  --text-faint: #8b93a4;
+
+  --accent: #2f6fe0;
+  --accent-strong: #1d4ed8;
+  --accent-soft: rgba(47, 111, 224, 0.12);
+
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', Inter, sans-serif;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    @apply rounded-2xl shadow-card transition duration-300;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-soft);
+    box-shadow: var(--shadow-glow, 0 12px 40px -16px rgba(0, 0, 0, 0.6));
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    background: var(--accent-strong);
+    @apply text-white hover:brightness-110;
+  }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    @apply text-content hover:border-accent hover:text-accent;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    @apply rounded-full px-3 py-1 text-xs font-medium text-content-muted transition duration-200 hover:text-content;
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    @apply text-accent;
+  }
+  .field {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    @apply w-full rounded-xl px-4 py-3 text-content placeholder:text-content-faint transition focus:border-accent focus:outline-none;
+  }
+  .link-underline {
+    @apply relative text-content-muted transition hover:text-content;
+  }
+}
+
+/* ============================================================
+   Scroll reveal (progressive enhancement)
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero backdrop — one restrained gradient moment */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  width: 60rem;
+  height: 60rem;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 60%);
+  opacity: 0.9;
+}
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
+  opacity: 0.6;
+}
+
+.grad-text {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   Modal / drawer scrims
+   ============================================================ */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+.scrim.open {
+  display: flex;
+}
+body.modal-open {
+  overflow: hidden;
+}
+
+/* ============================================================
+   Header + nav
+   ============================================================ */
+#site-header.scrolled {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-link {
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-link:hover {
+  color: var(--text);
+}
+.nav-link[aria-current='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+#mobile-menu {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+#mobile-menu[data-open='true'] {
+  max-height: 20rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ============================================================
+   Chat widget
+   ============================================================ */
+#chat-panel {
+  transform-origin: bottom right;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#chat-panel[data-open='false'] {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  pointer-events: none;
+  visibility: hidden;
+}
+.chat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  animation: chat-bounce 1.3s infinite ease-in-out;
+}
+.chat-dot:nth-child(2) { animation-delay: 0.15s; }
+.chat-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes chat-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+#chat-typing[data-hint]::after {
+  content: attr(data-hint);
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+/* ============================================================
+   Case-study drawer
+   ============================================================ */
+#drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border-left: 1px solid var(--border);
+}
+#drawer-panel.open {
+  transform: translateX(0);
+}
+
+/* ============================================================
+   Command palette
+   ============================================================ */
+.palette-item[aria-selected='true'] {
+  background: var(--accent-soft);
+}
+
+/* ============================================================
+   Form status
+   ============================================================ */
+.status[data-kind='ok'] { color: #4ade80; }
+.status[data-kind='err'] { color: #f87171; }
