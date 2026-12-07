@@ -1,5 +1,21 @@
 import data from './projects.js';
 
+// Maps a tech key (case-insensitive) to the exact logo filename on disk.
+// Filenames are case-sensitive on Linux hosts, so we never title-case blindly.
+const TECH_LOGOS = {
+  python: 'Python',
+  tensorflow: 'Tensorflow',
+  logisticregression: 'Logisticregression',
+  sbert: 'Sbert',
+  bert: 'Bert',
+  kmean: 'kmean',
+  randomforest: 'Randomforest',
+  paddleocr: 'PaddleOCR',
+  xgboost: 'Xgboost',
+  neuralnetwork: 'Neuralnetwork',
+  scikitlearn: 'scikitlearn',
+};
+
 // Initialize EmailJS with your credentials
 emailjs.init("boDeA7WwxN0UIT9eo");
 
@@ -185,8 +201,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="flex-grow"></div>
         <div class="flex flex-wrap gap-2 items-center mt-2">
           ${project.tech.map(tech => {
-            const formattedTech = tech.charAt(0).toUpperCase() + tech.slice(1).toLowerCase();
-            return `<img src="assests/certificate/image/logo/${formattedTech}.png" alt="${tech}" title="${tech}" class="h-6 transition-transform duration-300 hover:scale-110">`;
+            const logoFile = TECH_LOGOS[tech.toLowerCase()] || tech;
+            return `<img src="assests/certificate/image/logo/${logoFile}.png" alt="${tech}" title="${tech}" loading="lazy" class="h-6 transition-transform duration-300 hover:scale-110">`;
           }).join('')}
         </div>
       `;
