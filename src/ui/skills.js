@@ -18,7 +18,7 @@ export function renderSkills() {
             <span class="text-sm text-content">${name}</span>
             <span class="flex items-center gap-3">
               <span class="hidden sm:block h-1.5 w-24 overflow-hidden rounded-full" style="background:var(--border)">
-                <span class="block h-full rounded-full" style="width:${levelWidth[level] || '50%'};background:var(--accent)"></span>
+                <span class="skill-bar block h-full rounded-full" data-w="${levelWidth[level] || '50%'}" style="background:var(--accent)"></span>
               </span>
               <span class="w-24 text-right font-mono text-[11px] uppercase tracking-wider text-content-faint">${level}</span>
             </span>
@@ -54,5 +54,12 @@ export function renderSkills() {
     if (btn.getAttribute('aria-expanded') === 'true') {
       btn.querySelector('.skill-caret').style.transform = 'rotate(180deg)';
     }
+  });
+
+  // Animate the proficiency bars from 0 to their target width.
+  requestAnimationFrame(() => {
+    root.querySelectorAll('.skill-bar').forEach((bar) => {
+      bar.style.width = bar.dataset.w;
+    });
   });
 }

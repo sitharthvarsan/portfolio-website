@@ -15,7 +15,7 @@ function card(p) {
     .join('<span class="text-content-faint">·</span>');
 
   return `
-  <article class="project-card card card-hover reveal group flex flex-col overflow-hidden" data-tags="${p.tags.join('|')}">
+  <article class="project-card card tilt spotlight reveal group flex flex-col overflow-hidden" data-tags="${p.tags.join('|')}">
     <button type="button" data-case="${p.id}" class="flex flex-1 flex-col text-left">
       <div class="relative aspect-[16/10] overflow-hidden" style="background:var(--surface-raised)">
         <img src="${p.image}" alt="${p.title}" loading="lazy"

@@ -23,6 +23,8 @@
 
 <body class="bg-bg text-content antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] btn btn-primary">Skip to content</a>
+  <div id="scroll-progress"></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <!-- ===================== Header ===================== -->
   <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
@@ -33,6 +35,7 @@
         <a data-nav href="#about" class="nav-link">About</a>
         <a data-nav href="#skills" class="nav-link">Skills</a>
         <a data-nav href="#projects" class="nav-link">Projects</a>
+        <a data-nav href="#journey" class="nav-link">Journey</a>
         <a data-nav href="#certificates" class="nav-link">Certificates</a>
         <a data-nav href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -56,6 +59,7 @@
         <a href="#about" class="nav-link">About</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#projects" class="nav-link">Projects</a>
+        <a href="#journey" class="nav-link">Journey</a>
         <a href="#certificates" class="nav-link">Certificates</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -67,18 +71,20 @@
 
     <!-- ===================== Hero ===================== -->
     <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-      <div class="hero-glow"><div class="hero-dots"></div></div>
+      <div class="hero-glow"><canvas id="neural" aria-hidden="true"></canvas><div class="hero-dots"></div></div>
       <div class="container-x relative">
-        <p class="eyebrow reveal">AI / ML Engineer · Data Scientist</p>
-        <h1 class="reveal mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] sm:text-6xl">
+        <div class="reveal"><span class="status-pill"><span class="dot"></span>Available for roles &amp; internships</span></div>
+        <p class="eyebrow reveal mt-5">AI / ML Engineer · Data Scientist</p>
+        <h1 class="reveal mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] sm:text-6xl">
           Building <span class="grad-text">intelligent systems</span> that solve real problems.
         </h1>
         <p class="reveal mt-6 max-w-xl text-lg text-content-muted">
-          I'm Sitharth Varsan — a B.Tech AI &amp; Data Science student working across machine learning, deep learning, NLP and computer vision.
+          I'm Sitharth Varsan — a B.Tech AI &amp; Data Science student. Lately focused on
+          <span id="role-rotate"></span>.
         </p>
         <div class="reveal mt-8 flex flex-wrap gap-3">
-          <a href="#projects" class="btn btn-primary">View projects</a>
-          <button type="button" class="btn btn-ghost" data-pdf="/assets/certificate/SitharthVarsan_CV.pdf" data-pdf-label="Résumé">View résumé</button>
+          <a href="#projects" class="btn btn-primary" data-magnetic>View projects</a>
+          <button type="button" class="btn btn-ghost" data-magnetic data-pdf="/assets/certificate/SitharthVarsan_CV.pdf" data-pdf-label="Résumé">View résumé</button>
         </div>
         <div class="reveal mt-10 flex items-center gap-5 text-content-muted">
           <a href="https://github.com/sitharthvarsan" target="_blank" rel="noopener" class="transition hover:text-accent" aria-label="GitHub">
@@ -94,6 +100,11 @@
       </div>
     </section>
 
+    <!-- ===================== Tech marquee (optional module) ===================== -->
+    <section aria-label="Tools and frameworks" class="border-y border-line py-6" data-module="marquee">
+      <div class="marquee"><div id="marquee-track" class="marquee-track"></div></div>
+    </section>
+
     <!-- ===================== About ===================== -->
     <section id="about" class="section">
       <div class="container-x grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
@@ -105,9 +116,9 @@
           <p>I'm pursuing a B.Tech in Artificial Intelligence &amp; Data Science at Shiv Nadar University (2022–2026), with hands-on experience in ML, deep learning, NLP, transformers and computer vision.</p>
           <p>I like turning messy, real-world problems into working systems — from EEG classification and network-anomaly detection to OCR pipelines and agentic AI workflows.</p>
           <div class="grid grid-cols-3 gap-4 pt-4">
-            <div><div class="font-display text-2xl font-bold text-content">6+</div><div class="text-sm text-content-faint">Projects</div></div>
+            <div><div class="font-display text-2xl font-bold text-content"><span data-count="6" data-suffix="+">0</span></div><div class="text-sm text-content-faint">Projects</div></div>
             <div><div class="font-display text-2xl font-bold text-content">Top 10</div><div class="text-sm text-content-faint">OpenHack 2024 / 1300</div></div>
-            <div><div class="font-display text-2xl font-bold text-content">9+</div><div class="text-sm text-content-faint">Certifications</div></div>
+            <div><div class="font-display text-2xl font-bold text-content"><span data-count="9" data-suffix="+">0</span></div><div class="text-sm text-content-faint">Certifications</div></div>
           </div>
         </div>
       </div>
@@ -121,7 +132,13 @@
           <h2 class="mt-3 font-display text-3xl font-bold">Technical toolkit</h2>
           <p class="mt-3 text-content-muted">Grouped by area — expand any category for detail.</p>
         </div>
-        <div id="skills-grid" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div class="mt-10 grid items-start gap-8 lg:grid-cols-[340px_1fr]">
+          <div class="card reveal p-6" data-module="radar">
+            <h3 class="mb-4 font-display text-base font-semibold">Proficiency map</h3>
+            <div id="radar"></div>
+          </div>
+          <div id="skills-grid" class="grid gap-4 sm:grid-cols-2"></div>
+        </div>
       </div>
     </section>
 
@@ -137,6 +154,18 @@
           <div id="projects-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by area"></div>
         </div>
         <div id="projects-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Journey (optional module) ===================== -->
+    <section id="journey" class="section" data-module="timeline">
+      <div class="container-x grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+        <div class="reveal">
+          <p class="eyebrow">Journey</p>
+          <h2 class="mt-3 font-display text-3xl font-bold">Education &amp; milestones</h2>
+          <p class="mt-3 text-content-muted">A short timeline of study and highlights.</p>
+        </div>
+        <div id="timeline" class="timeline"></div>
       </div>
     </section>
 
@@ -245,5 +274,10 @@
       <ul id="palette-list" class="max-h-[50vh] overflow-y-auto p-2"></ul>
     </div>
   </div>
+
+  <!-- ===================== Back to top ===================== -->
+  <button id="to-top" class="btn btn-ghost !rounded-full !p-3" aria-label="Back to top">
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 </body>
 </html>

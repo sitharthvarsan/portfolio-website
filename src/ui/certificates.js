@@ -9,7 +9,7 @@ export function renderCertificates() {
     .map(
       (c, i) => `
       <button type="button" data-cert="${i}"
-        class="card card-hover reveal group flex flex-col items-start gap-1 p-5 text-left">
+        class="card card-hover spotlight reveal group flex flex-col items-start gap-1 p-5 text-left">
         <span class="font-mono text-[11px] uppercase tracking-wider text-content-faint">${c.issuer}</span>
         <span class="font-display text-base font-semibold leading-snug text-content group-hover:text-accent transition">${c.title}</span>
         <span class="mt-2 inline-flex items-center gap-1 text-xs text-accent opacity-0 transition group-hover:opacity-100">
