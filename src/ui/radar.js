@@ -2,7 +2,7 @@ import { radarSkills } from '../data/journey.js';
 
 const SIZE = 320;
 const C = SIZE / 2;
-const R = 118;
+const R = 104;
 
 function point(angle, radius) {
   return [C + radius * Math.cos(angle), C + radius * Math.sin(angle)];
@@ -49,7 +49,7 @@ export function renderRadar() {
     .join('');
 
   root.innerHTML = `
-    <svg viewBox="0 0 ${SIZE} ${SIZE}" class="mx-auto w-full max-w-[340px]" role="img" aria-label="Skill proficiency radar across AI areas">
+    <svg viewBox="0 0 ${SIZE} ${SIZE}" style="overflow:visible" class="mx-auto w-full max-w-[320px]" role="img" aria-label="Skill proficiency radar across AI areas">
       ${rings}${axes}${labels}
       <g class="radar-shape-wrap" style="transform-origin:${C}px ${C}px;transform:scale(0);transition:transform 0.9s cubic-bezier(0.22,1,0.36,1)">
         <polygon class="radar-shape" points="${dataPts}" />

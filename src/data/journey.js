@@ -22,12 +22,12 @@ export const journey = [
   },
 ];
 
-// Skill-area proficiency for the radar (0–1).
+// Skill-area proficiency for the radar (0–1). Short labels keep the SVG tidy.
 export const radarSkills = [
   { label: 'ML', value: 0.9 },
-  { label: 'Deep Learning', value: 0.85 },
+  { label: 'DL', value: 0.85 },
   { label: 'NLP', value: 0.72 },
-  { label: 'Computer Vision', value: 0.78 },
-  { label: 'Data Science', value: 0.8 },
-  { label: 'Agentic AI', value: 0.7 },
+  { label: 'CV', value: 0.78 },
+  { label: 'Data', value: 0.8 },
+  { label: 'Agentic', value: 0.7 },
 ];
