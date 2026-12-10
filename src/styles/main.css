@@ -13,7 +13,7 @@
 
   --text: #e8eaf0;
   --text-muted: #9aa3b5;
-  --text-faint: #697086;
+  --text-faint: #7a8296; /* AA contrast (~5:1) on --bg */
 
   --accent: #6ea8fe;
   --accent-strong: #3b82f6;
@@ -41,7 +41,7 @@
 
   --text: #141720;
   --text-muted: #525a6b;
-  --text-faint: #8b93a4;
+  --text-faint: #646b7c; /* AA contrast (~4.7:1) on --bg */
 
   --accent: #2f6fe0;
   --accent-strong: #1d4ed8;
