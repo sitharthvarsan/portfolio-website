@@ -13,6 +13,7 @@ import { initNeural } from './ui/hero.js';
 import { renderRadar } from './ui/radar.js';
 import { renderTimeline } from './ui/timeline.js';
 import { renderMarquee } from './ui/marquee.js';
+import { renderHeatmap } from './ui/heatmap.js';
 
 // JS is available — allow reveal animations.
 document.documentElement.classList.remove('no-js');
@@ -28,6 +29,7 @@ const start = () => {
   renderCertificates();
   renderTimeline();
   renderMarquee();
+  renderHeatmap();
 
   // Wire interactions.
   initModal();

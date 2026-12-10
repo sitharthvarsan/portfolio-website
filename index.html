@@ -24,6 +24,7 @@
 <body class="bg-bg text-content antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] btn btn-primary">Skip to content</a>
   <div id="scroll-progress"></div>
+  <div class="aurora" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ===================== Header ===================== -->
@@ -36,6 +37,7 @@
         <a data-nav href="#skills" class="nav-link">Skills</a>
         <a data-nav href="#projects" class="nav-link">Projects</a>
         <a data-nav href="#journey" class="nav-link">Journey</a>
+        <a data-nav href="#activity" class="nav-link">Activity</a>
         <a data-nav href="#certificates" class="nav-link">Certificates</a>
         <a data-nav href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -60,6 +62,7 @@
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#journey" class="nav-link">Journey</a>
+        <a href="#activity" class="nav-link">Activity</a>
         <a href="#certificates" class="nav-link">Certificates</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -73,9 +76,9 @@
     <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div class="hero-glow"><canvas id="neural" aria-hidden="true"></canvas><div class="hero-dots"></div></div>
       <div class="container-x relative">
-        <div class="reveal"><span class="status-pill"><span class="dot"></span>Available for roles &amp; internships</span></div>
+        <div class="reveal"><span class="status-pill glow-frame"><span class="dot"></span>Available for roles &amp; internships</span></div>
         <p class="eyebrow reveal mt-5">AI / ML Engineer · Data Scientist</p>
-        <h1 class="reveal mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] sm:text-6xl">
+        <h1 class="reveal mt-4 max-w-4xl font-display text-5xl font-bold leading-[1.02] sm:text-7xl">
           Building <span class="grad-text">intelligent systems</span> that solve real problems.
         </h1>
         <p class="reveal mt-6 max-w-xl text-lg text-content-muted">
@@ -166,6 +169,20 @@
           <p class="mt-3 text-content-muted">A short timeline of study and highlights.</p>
         </div>
         <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Activity heatmap (optional module) ===================== -->
+    <section id="activity" class="section" data-module="heatmap">
+      <div class="container-x">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">Activity</p>
+          <h2 class="mt-3 font-display text-3xl font-bold">Always shipping</h2>
+          <p class="mt-3 text-content-muted">A year of building, learning and committing.</p>
+        </div>
+        <div class="card glow-frame reveal mt-10 p-6 sm:p-8">
+          <div id="heatmap"></div>
+        </div>
       </div>
     </section>
 
